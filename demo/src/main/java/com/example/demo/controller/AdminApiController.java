@@ -68,14 +68,14 @@ public class AdminApiController {
     }
   }
 
-  // 9주차 연습문제 2: 오류 처리 한 곳에 모으기
-  @RestControllerAdvice(assignableTypes = AdminApiController.class)
-  class AdminApiExceptionHandler {
+  // 9주차 연습문제 2: 오류처리 한 곳에 모으기를 ApiExceptionHandler 로 이동
+  // @RestControllerAdvice(assignableTypes = AdminApiController.class)
+  // class AdminApiExceptionHandler {
 
-    @ExceptionHandler(IllegalArgumentException.class)
-    public ResponseEntity<Map<String, String>> handleIllegalArgument(
-        IllegalArgumentException e) {
-      return ResponseEntity.badRequest().body(Map.of("error", e.getMessage()));
-    }
-  }
+  //   @ExceptionHandler(IllegalArgumentException.class)
+  //   public ResponseEntity<Map<String, String>> handleIllegalArgument(
+  //       IllegalArgumentException e) {
+  //     return ResponseEntity.badRequest().body(Map.of("error", e.getMessage()));
+  //   }
+  // }
 }

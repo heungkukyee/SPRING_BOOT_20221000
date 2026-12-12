@@ -3,6 +3,8 @@ package com.example.demo.model.service;
 import java.time.LocalDateTime;
 import java.util.Collection;
 import java.util.List;
+import java.util.TreeSet;
+
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.ApplicationEventPublisher;
 import org.springframework.dao.DataIntegrityViolationException;
@@ -50,7 +52,11 @@ public class EnrollmentService {
     }
     Member member = memberRepository.findByUsername(username)
         .orElseThrow(() -> new IllegalStateException("회원이 존재하지 않습니다."));
-    for (Long postId : postIds) {
+    // for (Long postId : postIds) {
+    // 14주차 연습문제: 잠금 순서 통일
+    TreeSet<Long> sortedPostIds = new TreeSet<>(postIds);
+
+    for (Long postId : sortedPostIds) {
       // Post post = postRepository.findById(postId)
       Post post = postRepository.findByIdForUpdate(postId) // [13주차] 단계 3 : 잠그고 읽는다 (다른 신청은 줄 서서 기다린다)
           .orElseThrow(() -> new IllegalStateException("삭제된 모집글이 바구니에 있습니다."));
@@ -85,7 +91,9 @@ public class EnrollmentService {
             post.getId()));
       }
     }
-    return postIds.size();
+    // return postIds.size();
+    // 14주차 연습문제: 잠금 순서 통일
+    return sortedPostIds.size();
   }
 
   // 12주차 연습문제 1: 신청 취소

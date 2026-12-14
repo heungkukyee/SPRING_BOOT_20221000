@@ -3,7 +3,8 @@
 Spring Boot를 활용해 개인 포트폴리오 웹페이지를 제작하고, 데이터베이스 연동부터 회원 관리, 게시판, 모집 신청 및 실시간 알림, 동시성 제어까지 단계적으로 구현한 자바웹프로그래밍(2) 프로젝트이다. 각 주차의 학습 내용과 연습문제 해결 과정, 수정 코드 및 실행 결과를 정리하였다.
 
 - **GitHub:** [SPRING_BOOT_20221000](https://github.com/heungkukyee/SPRING_BOOT_20221000)
-- **개발 환경:** macOS 27
+- **사용 OS:** macOS 27
+- **개발 환경:** Java 21, Spring Boot 4.1.1
 - **데이터베이스:** MySQL
 - **기타:** Postman
 
@@ -17,7 +18,7 @@ Spring Boot를 활용해 개인 포트폴리오 웹페이지를 제작하고, �
 | 5주차 | 로그인/로그아웃 & 비밀번호 암호화 | 로그인 상태 유지 & 비밀번호 확인 검증 | ✅ |
 | 6주차 | 권한(ROLE) 접근 제어 & 관리자 페이지 분리 | 관리자 보호 & 매니저 권한 추가 & 회원목록 메뉴 숨기기 | ✅ |
 | 7주차 | 휴강(졸업작품 전시회) | - | - |
-| 8주차 | 회원 관리 REST API(JSON) & Postman | 회원 검색 & 오류 처리 모으기 -> AdminApiController의 연습문제2 오류처리 모으기를 14주차 ApiExceptionHandler로 이동 | ✅ |
+| 8주차 | 회원 관리 REST API(JSON) & Postman | 회원 검색 & 오류 처리 모으기 | ✅ |
 | 9주차 | 중간고사 | - | - |
 | 10주차 | 게시판 만들기 (CRUD) & 본인 글만 수정·삭제 | 조회수 & 내가 쓴 글 모아 보기 | ✅ |
 | 11주차 | 페이징 검색 & 댓글 | 내가 쓴 글 페이징 & 작성자로 검색 | ✅ |
@@ -124,7 +125,6 @@ Spring Security에서 역할 기반 접근 제어(RBAC)를 적용하고 USER, MA
 
 기존 `hello.html`에서 두 번째 페이지로 이동할 수 있도록 `/hello2` 경로를 연결하고, [DemoController.java](demo/src/main/java/com/example/demo/controller/DemoController.java)에 `@GetMapping("/hello2")`를 추가하였다. `hello2()`에서 `model.addAttribute()`로 `name`, `hi`, `today`, `weather`, `good`의 다섯 가지 속성을 설정한 뒤 `hello2`라는 뷰 이름을 반환하도록 구현하였다. [hello2.html](demo/src/main/resources/templates/hello2.html)의 `th:text`에서 각 속성을 받아 순서대로 출력하였다.
 
----
 
 #### 연습문제 구현 결과
 
@@ -152,7 +152,6 @@ Spring Security에서 역할 기반 접근 제어(RBAC)를 적용하고 USER, MA
 
 [index.html](demo/src/main/resources/templates/index.html)의 기존 서비스 소개 영역을 웹, 백엔드, 인공지능, 언리얼 시네마틱(UE5)으로 변경하고 각 분야의 설명과 아이콘을 수정하였다. [detailed_web.html](demo/src/main/resources/public/detailed_web.html)에 프론트엔드·백엔드·데이터베이스·버그 수정과 관련된 기술 스택 및 설명을 정리하였으며, 웹 영역의 Discover More 링크에서 상세 페이지로 이동하도록 구현하였다.
 
----
 
 ##### 연습문제 구현 결과
 
@@ -163,6 +162,8 @@ Spring Security에서 역할 기반 접근 제어(RBAC)를 적용하고 USER, MA
 **웹 상세 페이지 기술 스택**
 
 ![웹 상세 페이지 기술 스택](task/week3/%EB%B6%99%EC%97%AC%EB%84%A3%EC%9D%8C%202026-09-24%2014.20.31.png)
+
+---
 
 #### ② Lighthouse 성능 확인 및 원인 분석 — 완료
 
@@ -200,8 +201,6 @@ Spring Security에서 역할 기반 접근 제어(RBAC)를 적용하고 USER, MA
 
 [TestDB.java](demo/src/main/java/com/example/demo/model/domain/TestDB.java)에 기존 `id`, `name` 외에 `age`(Integer)와 `gender`(String)를 추가하여 데이터베이스 테이블 구조를 확장하였다. MySQL에서 INSERT 문으로 다섯 명의 사용자 데이터를 등록하고, [TestService.java](demo/src/main/java/com/example/demo/model/service/TestService.java)의 `getAllTestDBs()`에서 `testRepository.findAll()`을 호출하도록 작성하였다. `DemoController.getAllTestDBs()`는 조회 목록을 `data4`라는 Model 속성으로 전달하며, [testdb.html](demo/src/main/resources/templates/testdb.html)은 `th:each`로 아이디·이름·나이·성별을 표로 출력한다.
 
----
-
 #### 연습문제 구현 결과
 
 MySQL에 입력한 다섯 명의 정보가 웹페이지의 사용자 목록에 동일하게 출력되었다.
@@ -232,9 +231,7 @@ MySQL에 입력한 다섯 명의 정보가 웹페이지의 사용자 목록에 �
 
 [SecurityConfig.java](demo/src/main/java/com/example/demo/config/SecurityConfig.java)의 로그아웃 설정 뒤에 `.rememberMe()`를 추가하고 토큰 유효기간을 `60 * 60 * 24 * 7`초(7일)로 설정하였다. 로그인 화면의 Remember-me 선택과 서버 설정을 연결하고, 로그아웃 시 `JSESSIONID`와 `remember-me` 쿠키를 삭제하도록 설정하였다.
 
----
-
-##### 연습 문제 구현 결과
+##### 연습문제 구현 결과
 
 **개발자 도구에서 JSESSIONID 및 remember-me 쿠키 확인**
 
@@ -252,7 +249,7 @@ MySQL에 입력한 다섯 명의 정보가 웹페이지의 사용자 목록에 �
 
 [MemberController.java](demo/src/main/java/com/example/demo/controller/MemberController.java)의 `signup()`에서 `Objects.equals(memberForm.getPassword(), memberForm.getPasswordConfirm())`로 두 입력값을 비교하였다. 불일치할 경우 `memberService.signup()`을 호출하기 전에 오류 메시지를 Model에 담고 회원가입 화면으로 돌아가도록 하였다. 기존 BCrypt 저장 및 중복 아이디 검증 로직과 함께 동작하도록 하였다.
 
-##### 연습 문제 구현 결과
+##### 연습문제 구현 결과
 
 서로 다른 비밀번호를 입력하면 회원가입을 진행하지 않고 오류 메시지가 출력된다.
 
@@ -274,7 +271,7 @@ MySQL에 입력한 다섯 명의 정보가 웹페이지의 사용자 목록에 �
 
 [MemberService.java](demo/src/main/java/com/example/demo/model/service/MemberService.java)의 `changeRole()`, `deleteMember()`에서 `checkNotSelf(member)`를 호출하도록 추가하였다. 현재 인증된 사용자 아이디를 대상 회원의 아이디와 비교하고, 동일할 때 `IllegalArgumentException`을 발생시켜 관리자가 자기 자신의 권한을 변경하거나 계정을 삭제할 수 없도록 구현하였다.
 
-##### 구현 결과
+##### 연습문제 구현 결과
 
 **관리자 자기 자신의 권한 변경·삭제 차단**
 
@@ -292,7 +289,7 @@ MySQL에 입력한 다섯 명의 정보가 웹페이지의 사용자 목록에 �
 
 `MemberService`에서 부여 가능한 역할 목록에 MANAGER를 추가하고, [SecurityConfig.java](demo/src/main/java/com/example/demo/config/SecurityConfig.java)의 `/testdb`, `/testdb/**` 접근 규칙을 `hasAnyRole("ADMIN", "MANAGER")`로 제한하였다. 이에 따라 USER 계정은 회원 목록에 직접 접근해도 403 응답을 받으며, ADMIN과 MANAGER에게만 열람 권한이 부여된다.
 
-##### 연습 문제 구현 결과
+##### 연습문제 구현 결과
 
 **일반 USER의 /testdb 접근 시 403 화면**
 
@@ -310,7 +307,7 @@ MySQL에 입력한 다섯 명의 정보가 웹페이지의 사용자 목록에 �
 
 [index.html](demo/src/main/resources/templates/index.html)에서 `sec:authorize="hasAnyRole('ADMIN', 'MANAGER')"`를 사용하여 회원목록 메뉴를 표시하도록 변경하였다. 일반 USER에게는 메뉴를 숨기고, ADMIN 또는 MANAGER인 경우에만 표시하도록 구성하였으며 실제 서버 접근 권한도 함께 관리하였다.
 
-##### 연습 문제 구현 결과
+##### 연습문제 구현 결과
 
 **USER 로그인 시 회원목록·관리자 메뉴 숨김**
 
@@ -334,7 +331,9 @@ MySQL에 입력한 다섯 명의 정보가 웹페이지의 사용자 목록에 �
 
 [AdminApiController.java](demo/src/main/java/com/example/demo/controller/AdminApiController.java)의 목록 조회 메서드에 선택적 `keyword` 파라미터를 추가하여 `GET /api/admin/members?keyword=검색어` 요청을 처리하였다. [MemberService.java](demo/src/main/java/com/example/demo/model/service/MemberService.java)의 `searchMembers()`에서 검색어가 없으면 전체 회원을 반환하고, 검색어가 있으면 앞뒤 공백을 제거한 뒤 [MemberRepository.java](demo/src/main/java/com/example/demo/model/repository/MemberRepository.java)의 `findByUsernameContainingOrNameContainingOrderByIdAsc()`를 호출하였다. 조회된 Member 객체들을 `MemberResponse`로 변환하여 아이디 또는 이름으로 검색할 수 있도록 구현하였다.
 
-##### 구현 결과: 검색 로직 코드
+회원 검색 & 오류 처리 모으기 -> AdminApiController의 연습문제2 오류처리 모으기를 14주차 ApiExceptionHandler로 이동했다.
+
+##### 연습문제 구현 결과: 검색 로직 코드
 
 **회원 검색 API 구현 코드**
 
@@ -354,9 +353,9 @@ MySQL에 입력한 다섯 명의 정보가 웹페이지의 사용자 목록에 �
 
 #### ② 오류 처리 한 곳에 모으기 — 구현
 
-`@RestControllerAdvice`와 `@ExceptionHandler(IllegalArgumentException.class)`를 이용하여 잘못된 요청에서 HTTP 400과 JSON 오류 메시지를 반환하는 예외 처리기를 작성하였다. 초기 실습에서는 `AdminApiController` 전용 Advice를 작성하였고, 14주차 실습 준비 단계에서 [ApiExceptionHandler.java](demo/src/main/java/com/example/demo/controller/ApiExceptionHandler.java)로 옮겨 REST 컨트롤러 전체에 적용되도록 확장하였다. 현재 최종 코드에는 관리자 API의 일부 기존 `try-catch`도 함께 남아 있으므로 모든 중복 처리 코드를 제거한 상태는 아니다. 14주차에는 `IllegalStateException`에 대한 409 Conflict 처리도 공통 처리기에 추가하였다.
+`@RestControllerAdvice`와 `@ExceptionHandler(IllegalArgumentException.class)`를 이용하여 잘못된 요청에서 HTTP 400과 JSON 오류 메시지를 반환하는 예외 처리기를 작성하였다. 초기 실습에서는 `AdminApiController` 전용 Advice를 작성하였고, 14주차 실습 준비 단계에서 [ApiExceptionHandler.java](demo/src/main/java/com/example/demo/controller/ApiExceptionHandler.java)로 옮겨 REST 컨트롤러 전체에 적용되도록 확장하였다. 관리자 API의 회원 등록, 권한 변경 및 회원 삭제에서 반복되던 try-catch 구문을 제거하고, 공통 예외 처리기에서 오류를 처리하도록 개선하였다. 14주차에는 `IllegalStateException`에 대한 409 Conflict 처리도 공통 처리기에 추가하였다.
 
-##### 구현 결과
+##### 연습문제 구현 결과
 
 잘못된 권한 변경, 필수값을 입력하지 않은 회원 등록, 존재하지 않는 회원을 대상으로 한 요청에서 HTTP 400과 오류 메시지가 반환되는 것을 캡처하였다.
 
@@ -382,7 +381,7 @@ MySQL에 입력한 다섯 명의 정보가 웹페이지의 사용자 목록에 �
 
 [PostRepository.java](demo/src/main/java/com/example/demo/model/repository/PostRepository.java)에 `@Modifying`과 JPQL을 활용한 `incrementViewCount()`를 추가해 DB에서 `viewCount = viewCount + 1`을 직접 수행하도록 하였다. [PostService.java](demo/src/main/java/com/example/demo/model/service/PostService.java)의 `read()`에 `@Transactional`을 적용하고 조회수를 증가시킨 뒤 게시글을 조회하도록 작성하였다. [BoardController.java](demo/src/main/java/com/example/demo/controller/BoardController.java)의 상세 조회에서 기존 `findById()` 대신 `read()`를 호출하여 상세 조회 시마다 조회수가 증가하도록 구현하였다.
 
-##### 연습 문제 구현 결과
+##### 연습문제 구현 결과
 
 **게시판 목록에 조회수 반영 확인**
 
@@ -408,7 +407,7 @@ MySQL에 입력한 다섯 명의 정보가 웹페이지의 사용자 목록에 �
 
 초기에는 `PostRepository`에 `findByAuthor_UsernameOrderByIdDesc()`를 작성하여 작성자의 로그인 아이디로 게시글을 조회하고 최신 글부터 표시하였다. `PostService.findMyPosts()`를 추가한 뒤 `BoardController`의 `/board/my`에서 `Principal.getName()`으로 현재 로그인한 사람의 아이디를 가져와 본인의 글만 조회하도록 하였다. 기존 목록 템플릿을 재사용하며 `listTitle`을 "내가 쓴 글"로 전달하였다. 이후 11주차에는 이 기능을 페이지 단위 조회로 확장하였다.
 
-##### 연습 문제 구현 결과
+##### 연습문제 구현 결과
 
 **로그인한 관리자가 작성한 게시글만 모아 보기**
 
@@ -438,7 +437,7 @@ MySQL에 입력한 다섯 명의 정보가 웹페이지의 사용자 목록에 �
 
 ---
 
-##### 연습 문제 구현 결과
+##### 연습문제 구현 결과
 
 관리자가 작성한 총 116개의 게시글이 페이지당 10개씩 총 12페이지로 분리되었으며, 두 번째 페이지에서 목록이 표시되는 것을 확인하였다.
 
@@ -466,9 +465,7 @@ MySQL에 입력한 다섯 명의 정보가 웹페이지의 사용자 목록에 �
 
 `PostRepository`에 `SELECT p FROM Post p WHERE p.author.name LIKE %:name%` 조건을 사용하는 `searchByAuthorName()`을 추가하였다. `PostService.findPage()`에서 검색 유형이 `writer`인 경우 작성자 이름 검색을 호출하고, 그 외에는 기존 제목·내용 검색을 사용하도록 분기하였다. `BoardController.list()`는 `type`, `keyword`, `page`를 넘기며, 목록 화면에서 검색 범위를 선택하고 페이지 이동 시 기존 검색 조건을 유지하도록 구현하였다.
 
----
-
-##### 연습 문제 구현 결과
+##### 연습문제 구현 결과
 
 작성자 검색란에 "영우"를 입력했을 때 작성자 이름에 해당 문자열이 포함된 게시글 3개가 검색되었다.
 
@@ -498,9 +495,7 @@ MySQL에 입력한 다섯 명의 정보가 웹페이지의 사용자 목록에 �
 
 [CartController.java](demo/src/main/java/com/example/demo/controller/CartController.java)에 `POST /cart/enrollments/{id}/cancel`을 추가하였다. [EnrollmentService.java](demo/src/main/java/com/example/demo/model/service/EnrollmentService.java)의 `cancel()`에서 신청 내역의 회원과 현재 로그인한 계정을 비교하여 본인만 취소할 수 있도록 하였으며, `@Transactional(isolation = Isolation.READ_COMMITTED)` 안에서 모집글을 잠그고 신청 내역의 존재 여부를 재확인하였다. 신청 내역을 삭제한 후 `post.setAppliedCount(post.getAppliedCount() - 1)`로 신청 인원을 감소시키고, 별도의 `save()` 없이 변경 감지를 사용하여 DB에 반영하였다.
 
----
-
-##### 연습 문제 구현 결과
+##### 연습문제 구현 결과
 
 **신청 바구니에서 신청 취소 완료 메시지**
 
@@ -520,14 +515,14 @@ MySQL에 입력한 다섯 명의 정보가 웹페이지의 사용자 목록에 �
 
 ![CartController의 신청 취소 매핑·완료 메시지](task/week12/%EC%8B%A0%EC%B2%AD%EC%B7%A8%EC%86%8C3.png)
 
+---
 
 #### ② 신청자가 있는 모집글 및 회원 삭제 정리 — 완료
 
 [EnrollmentRepository.java](demo/src/main/java/com/example/demo/model/repository/EnrollmentRepository.java)에 `existsByPost()`와 `existsByMember()`를 추가하여 연관된 신청 내역의 존재 여부를 검사하였다. [PostService.java](demo/src/main/java/com/example/demo/model/service/PostService.java)의 `delete()`는 모집글 행을 잠그고 신청 내역이 존재하면 `false`를 반환하며, [BoardController.java](demo/src/main/java/com/example/demo/controller/BoardController.java)가 상세 화면에 삭제 제한 안내를 표시하도록 구성하였다. 신청자가 없는 게시글은 삭제할 수 있으며, DB 커밋 성공 후 `TransactionSynchronization.afterCommit()`에서 `FileStore.delete()`로 포스터 파일을 삭제하도록 하였다. [MemberService.java](demo/src/main/java/com/example/demo/model/service/MemberService.java)의 회원 삭제에는 신청 내역이 존재할 경우 삭제를 거부하는 조건을 추가하였다.
 
----
 
-##### 연습 문제 구현 결과
+##### 연습문제 구현 결과
 
 신청자가 존재하는 모집글을 삭제하려 했을 때 서버 오류 대신 "신청자가 있는 모집글은 삭제할 수 없습니다."라는 안내가 표시되었다. 포스터 삭제와 회원 삭제 제한은 수정 코드 캡처에서 구현을 확인하였다.
 
@@ -561,9 +556,8 @@ MySQL에 입력한 다섯 명의 정보가 웹페이지의 사용자 목록에 �
 
 [EnrollmentService.java](demo/src/main/java/com/example/demo/model/service/EnrollmentService.java)의 `cancel()`에서 신청 인원을 감소시킨 뒤 `SeatMessage.from(post)`를 이벤트로 발행하여 남은 자리 정보도 갱신되도록 하였다. 추가로 모집글 작성자 아이디, 취소한 회원의 이름, 모집글 제목과 번호를 포함한 `Notification` 이벤트를 발행하였다. [RealtimeNotifier.java](demo/src/main/java/com/example/demo/model/service/RealtimeNotifier.java)가 트랜잭션 커밋 후 메시지를 전송하며, [realtime.js](demo/src/main/resources/static/js/realtime.js)에서 구독한 메시지를 받아 화면을 갱신하고 개인 토스트 알림을 표시한다.
 
----
 
-##### 연습 문제 구현 결과
+##### 연습문제 구현 결과
 
 **모집글 작성자에게 신청 취소 알림 표시**
 
@@ -575,14 +569,14 @@ MySQL에 입력한 다섯 명의 정보가 웹페이지의 사용자 목록에 �
 
 ![신청 취소 시 Notification 이벤트 발행 코드](task/week13/%EC%B7%A8%EC%86%8C%EC%8B%A4%EC%8B%9C%EA%B0%841.png)
 
+---
 
 #### ② 댓글 알림 — 완료
 
 [CommentService.java](demo/src/main/java/com/example/demo/model/service/CommentService.java)에 `ApplicationEventPublisher`를 주입하고 `write()`에 `@Transactional`을 적용하였다. 댓글 저장 후 게시글 작성자가 존재하고 댓글 작성자와 게시글 작성자의 로그인 아이디가 다를 때에만 `Notification` 이벤트를 발행하였다. 작성자가 자신의 글에 댓글을 남긴 경우는 알림을 보내지 않고, 트랜잭션이 성공적으로 커밋된 경우에만 게시글 작성자에게 실시간 알림이 전달되도록 구성하였다.
 
----
 
-##### 연습 문제 구현 결과
+##### 연습문제 구현 결과
 
 **다른 사용자가 댓글을 작성했을 때 글쓴이에게 표시된 토스트 알림**
 
